@@ -13,6 +13,8 @@ class Settings(BaseSettings):
     llm_provider: str = "gemini"
     gemini_api_key: str = ""
     gemini_model: str = ""
+    openrouter_api_key: str = ""
+    openrouter_model: str = "google/gemini-3.5-flash-lite"
     anthropic_api_key: str = ""
     anthropic_model: str = ""
     openai_api_key: str = ""

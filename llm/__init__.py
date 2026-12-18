@@ -1,4 +1,4 @@
-"""LLM provider interface: Gemini (default), Anthropic, OpenAI. Pick with LLM_PROVIDER."""
+"""LLM provider interface: Gemini (default), OpenRouter, Anthropic, OpenAI. Pick with LLM_PROVIDER."""
 from config import Settings, settings as default_settings
 from llm.base import LLMError, LLMResponse, Provider
 
@@ -10,6 +10,9 @@ def get_provider(s: Settings = default_settings) -> Provider:
     if s.llm_provider == "gemini":
         from llm.gemini import GeminiProvider
         return GeminiProvider(s.gemini_api_key, s.gemini_model, **common)
+    if s.llm_provider == "openrouter":
+        from llm.openrouter import OpenRouterProvider
+        return OpenRouterProvider(s.openrouter_api_key, s.openrouter_model, **common)
     if s.llm_provider == "anthropic":
         from llm.stubs import AnthropicProvider
         return AnthropicProvider(s.anthropic_api_key, s.anthropic_model, **common)
