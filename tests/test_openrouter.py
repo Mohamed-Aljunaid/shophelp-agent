@@ -68,7 +68,7 @@ def test_request_body_and_rate_limit_retry(monkeypatch):
 
     tools = [{"name": "calculate", "description": "math", "parameters": {"type": "object", "properties": {}}}]
     assert provider(handler).chat("S", [{"role": "user", "content": "x"}], tools).text == "hi"
-    assert seen[1]["temperature"] == 0 and seen[1]["tools"][0] == {"type": "function", "function": tools[0]}
+    assert seen[1]["temperature"] == 0 and seen[1]["max_tokens"] == 4096 and seen[1]["tools"][0] == {"type": "function", "function": tools[0]}
 
 
 def test_error_in_200_body_and_permanent_error(monkeypatch):

@@ -11,6 +11,7 @@ from llm.base import LLMError, LLMResponse, Provider
 
 URL = "https://openrouter.ai/api/v1/chat/completions"
 RETRYABLE_CODES = {408, 429, 500, 502, 503, 504}
+MAX_TOKENS = 4096  # replies are short; OpenRouter reserves credit for the max, so a cap keeps small balances usable
 REPLAY_KEYS = ("role", "content", "tool_calls", "reasoning_details")  # reasoning_details carries Gemini thought signatures
 
 
@@ -35,7 +36,7 @@ class OpenRouterProvider(Provider):
         self.headers = {"Authorization": f"Bearer {api_key}", "X-Title": "shophelp-agent"}
 
     def _chat(self, system, messages, tools) -> LLMResponse:
-        body = {"model": self.model, "temperature": 0, "messages": to_messages(system, messages)}
+        body = {"model": self.model, "temperature": 0, "max_tokens": MAX_TOKENS, "messages": to_messages(system, messages)}
         if tools:
             body["tools"] = [{"type": "function", "function": t} for t in tools]
         resp = self.client.post(URL, json=body, headers=self.headers)
