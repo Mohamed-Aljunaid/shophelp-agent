@@ -39,8 +39,10 @@ Evaluation: 15 tasks from τ³-bench's retail test split × 3 trials; an LLM pla
 
 | Agent | pass^1 | pass^2 | pass^3 | avg turns | avg tool calls |
 |---|---|---|---|---|---|
-| Baseline (Phase 3) | pending | pending | pending | | |
+| Baseline (Phase 3) | 0.622 | 0.422 | 0.267 | 5.9 | 7.9 |
 | With safety layers (Phase 5) | pending | pending | pending | | |
+
+Baseline failures (17 of 45 runs), by main cause: 5 changed data without confirmation, 4 blank model replies, 3 policy or judgement mistakes, 3 simulated-customer mistakes, 2 unclear. Details: [failure analysis](eval/reports/baseline/analysis.md).
 
 The runs are limited by the Gemini free-tier daily quota; reports and failed conversations are saved in `eval/reports/`.
 
