@@ -40,9 +40,11 @@ Evaluation: 15 tasks from τ³-bench's retail test split × 3 trials; an LLM pla
 | Agent | pass^1 | pass^2 | pass^3 | avg turns | avg tool calls |
 |---|---|---|---|---|---|
 | Baseline (Phase 3) | 0.622 | 0.422 | 0.267 | 5.9 | 7.9 |
-| With safety layers (Phase 5) | pending | pending | pending | | |
+| With safety layers (Phase 5) | 0.511 | 0.267 | 0.200 | 5.7 | 7.1 |
 
 Baseline failures (17 of 45 runs), by main cause: 5 changed data without confirmation, 4 blank model replies, 3 policy or judgement mistakes, 3 simulated-customer mistakes, 2 unclear. Details: [failure analysis](eval/reports/baseline/analysis.md).
+
+**The safety layers lowered the score** (28 → 23 of 45 runs). They removed every unconfirmed change (5 → 0), but the simulated customer often said "yes" and ended the chat in the same message, before the agent could act (2 → 7 runs), and the agent transferred to a human before login more often (1 → 4). One run also exposed a bug in the confirmation check. Two Phase 5 runs that got only empty replies from Gemini are counted as failures. Full comparison and next steps: [Phase 5 analysis](eval/reports/phase5/analysis.md).
 
 The runs are limited by the Gemini free-tier daily quota; reports and failed conversations are saved in `eval/reports/`.
 

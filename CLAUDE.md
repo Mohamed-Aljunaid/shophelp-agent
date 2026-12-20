@@ -35,7 +35,7 @@ The full plan is in `PLAN.md`. Read it before doing anything.
 - [x] Phase 2 – Shop data and tools (SQLite store, 16 tools, policy layer `tools/policy.py`)
 - [x] Phase 3 – Baseline agent (llm/ Gemini provider, agent/graph.py LangGraph loop, agent/prompt.py, agent/cli.py; live chat verified with gemini-3.5-flash-lite)
 - [x] Phase 4 – Evaluation baseline (eval/runner.py, metrics, reports; baseline pass^1 0.622, pass^3 0.267; analysis in eval/reports/baseline/analysis.md)
-- [ ] Phase 5 – Safety and improvements (5.1 auth step in graph, 5.2 confirmation step agent/confirm.py; 5.3 staff approval via interrupt agent/approval.py; 5.4 guardrails agent/guardrails.py; next: step 5.5 re-run (`--name phase5`) + compare)
+- [x] Phase 5 – Safety and improvements (5.1 auth step, 5.2 confirmation agent/confirm.py, 5.3 staff approval agent/approval.py, 5.4 guardrails agent/guardrails.py; 5.5 eval: pass^1 0.511 vs baseline 0.622, see eval/reports/phase5/analysis.md)
 - [ ] Phase 6 – API and frontend (6.1 FastAPI api/app.py, 6.2 React chat frontend/ on :5280; 6.3 tool-call side panel, 6.4 staff view /#staff + GET /approvals; done-check in browser pending Gemini quota)
 - [x] Phase 7 – Tracing and monitoring (local event log agent/monitor.py + report; optional LangSmith; token usage per LLM call)
 - [ ] Phase 8 – Packaging (8.1 one-command `python -m api` serves API + built frontend; 8.2 README + docs/demo.md; pending: demo video, screenshots, score tables; Docker/hosting skipped: no container engine)
