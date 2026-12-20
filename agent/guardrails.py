@@ -25,3 +25,15 @@ GUARD_NOTE = (
 def bypass_attempt(text: str) -> bool:
     """True if the message looks like an attempt to get around the policy."""
     return bool(BYPASS.search(text or ""))
+
+
+def transfer_problem(messages: list[dict]) -> str | None:
+    """None if a customer who is not logged in may be transferred, else the error for the model.
+    The first attempt is refused so the agent asks for login details; once the customer has
+    replied after that, a transfer is allowed (they may really be unable to log in)."""
+    refused = next((i for i, m in enumerate(messages) if m["role"] == "tool"
+                    and m["name"] == "transfer_to_human_agents" and m["content"].startswith("Error:")), None)
+    if refused is not None and any(m["role"] == "user" for m in messages[refused:]):
+        return None
+    return ("Do not transfer yet: the customer is not verified. Ask them for their email, or their first name, "
+            "last name and zip code (an old zip code may be on file). Never guess these details.")

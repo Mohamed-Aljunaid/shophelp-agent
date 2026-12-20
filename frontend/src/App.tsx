@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { getSession, sendChat, type Approval, type Message } from './api'
+import { textParts } from './format'
 import ToolPanel from './ToolPanel.tsx'
 
 const SESSION_KEY = 'shophelp-session'
@@ -106,7 +107,19 @@ export default function App() {
           {chatLines(messages).map((line) => (
             <div key={line.key} className={`bubble ${line.who}`}>
               <span className="who">{line.who === 'you' ? 'You' : 'Agent'}</span>
-              <p>{line.text}</p>
+              <p>
+                {line.who === 'you'
+                  ? line.text
+                  : textParts(line.text).map((part, i) =>
+                      part.kind === 'bold' ? (
+                        <strong key={i}>{part.text}</strong>
+                      ) : part.kind === 'code' ? (
+                        <code key={i}>{part.text}</code>
+                      ) : (
+                        part.text
+                      ),
+                    )}
+              </p>
             </div>
           ))}
           {busy && <p className="hint">Agent is typing…</p>}

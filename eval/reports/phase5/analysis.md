@@ -51,6 +51,8 @@ Phase 5 runs, by cause:
 
 ## Next improvements (not part of this run)
 
+Update 2026-12-20: item 2 is now in the code (`transfer_problem` in `agent/guardrails.py`: the first transfer before login is refused). It has not been evaluated yet, so the scores above do not include it.
+
 1. Retry blank and empty model replies in the provider layer. This is the cheapest fix and would help both agents.
 2. Block a transfer before login until the agent has asked for both the email and the name and zip code.
 3. Make the confirmation check look only at the start of the reply, or ask the model whether the customer agreed, instead of failing on any "don't".

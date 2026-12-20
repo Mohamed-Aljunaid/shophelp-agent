@@ -61,8 +61,9 @@ def test_wrong_action_scores_0(clean):
 
 
 def test_transfer_and_turn_limit_end_conversation(clean):
-    model = Scripted([say("I want a human."), call("transfer_to_human_agents", summary="wants human"),
-                      say("YOU ARE BEING TRANSFERRED TO A HUMAN AGENT. PLEASE HOLD ON.")])
+    transfer = call("transfer_to_human_agents", summary="wants human")
+    model = Scripted([say("I want a human."), transfer, say("What is your email?"),  # blocked: the chat goes on
+                      say("I don't know."), transfer, say("YOU ARE BEING TRANSFERRED TO A HUMAN AGENT. PLEASE HOLD ON.")])
     assert runner.run_task(runner.load_tasks(["88"])[0], model, clean)["end"] == "transferred"
 
     model = Scripted([say("hello?"), say("Hi, how can I help?")] * 2)

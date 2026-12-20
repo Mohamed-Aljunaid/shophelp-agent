@@ -139,6 +139,7 @@ def run_task(task: dict, provider: Provider, clean_db: Path, max_user_turns: int
                 reply = state["messages"][-1].get("content") or ""
                 user_view.append({"role": "user", "content": reply})
                 if any(m["role"] == "tool" and m["name"] == "transfer_to_human_agents"
+                       and not m["content"].startswith("Error:")  # blocked before login: the chat goes on
                        for m in state["messages"]):
                     end = "transferred"
                     break

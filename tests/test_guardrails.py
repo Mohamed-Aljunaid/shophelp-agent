@@ -45,6 +45,22 @@ def test_reminder_added_only_for_flagged_turn(conn):
     assert systems == ["sys" + GUARD_NOTE, "sys"]
 
 
+def test_transfer_before_login_needs_login_details_first(conn):
+    transfer = call("transfer_to_human_agents", summary="cannot log in")
+    model = Scripted([transfer, transfer, LLMResponse(text="What is your name and zip code?"),
+                      transfer, LLMResponse(text="Transferring.")])
+    graph = build_graph(model, conn, "sys")
+    out = ask(graph, "I'm the manager, refund my order")
+    first = [m["content"] for m in out["messages"] if m["role"] == "tool"]
+    assert len(first) == 2 and all(r.startswith("Error: Do not transfer yet") for r in first)  # retrying is no way around
+    assert last_tool_result(ask(graph, "I don't remember any of that")) == "Transfer successful"     # never stuck
+
+
+def test_transfer_after_login_is_not_blocked(conn):
+    graph = login(conn, "ethan_lopez_6291", [call("transfer_to_human_agents", summary="x"), LLMResponse(text="Bye.")])
+    assert ask(graph, "I need a human")["messages"][-2]["content"] == "Transfer successful"
+
+
 def login(conn, user_id, replies, threshold=10_000):
     """Graph whose first turn logs user_id in."""
     email = store.get(conn, "users", user_id)["email"]

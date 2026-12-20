@@ -16,7 +16,7 @@ from langgraph.types import interrupt
 
 from agent.approval import refund_amount
 from agent.confirm import confirmation_problem
-from agent.guardrails import GUARD_NOTE, bypass_attempt
+from agent.guardrails import GUARD_NOTE, bypass_attempt, transfer_problem
 from agent.monitor import log_event
 from agent.prompt import system_prompt
 from config import settings
@@ -88,6 +88,9 @@ def build_graph(provider: Provider, conn: sqlite3.Connection, system: str | None
             try:
                 if session.user_id and call["name"] in WRITE_TOOLS and (problem := confirmation_problem(
                         history, call["name"], call["args"])):
+                    raise ValueError(problem)
+                if not session.user_id and call["name"] == "transfer_to_human_agents" and (
+                        problem := transfer_problem(history)):
                     raise ValueError(problem)
                 if amount := needs_approval(history, session.user_id, call):
                     decision = decisions.get(call["id"])
