@@ -1,5 +1,7 @@
 """API: chat across turns, session view, staff approval flow, validation and CORS."""
 import sqlite3
+import threading
+from concurrent.futures import ThreadPoolExecutor
 
 import pytest
 from fastapi.testclient import TestClient
@@ -73,6 +75,35 @@ def test_approval_flow(db):
     assert done["reply"] == "Your order is cancelled." and done["pending_approval"] is None
     assert store.get(db, "orders", ORDER)["status"] == "cancelled"
     assert c.post(f"/approvals/{approval['id']}", json={"approved": True}, headers=STAFF).status_code == 404  # used up
+
+
+def test_session_view_waits_for_the_running_turn(db):
+    """The chat stops polling once the approval is gone, so it must never see a half-finished turn."""
+    email = store.get(db, "users", "ethan_lopez_6291")["email"]
+    model = Scripted([
+        call("find_user_id_by_email", email=email), LLMResponse(text=f"Cancel order {ORDER}? (yes/no)"),
+        call("cancel_pending_order", order_id=ORDER, reason="no longer needed"),
+        LLMResponse(text="Your order is cancelled."),
+    ])
+    c = TestClient(create_app(model, db, staff_token=TOKEN))
+    sid = c.post("/chat", json={"message": email}).json()["session_id"]
+    approval = c.post("/chat", json={"session_id": sid, "message": "yes"}).json()["pending_approval"]
+
+    writing, release, scripted = threading.Event(), threading.Event(), model._chat
+
+    def slow(*args):
+        writing.set()
+        release.wait(10)
+        return scripted(*args)
+    model._chat = slow
+    with ThreadPoolExecutor(2) as pool:
+        decided = pool.submit(c.post, f"/approvals/{approval['id']}", json={"approved": True}, headers=STAFF)
+        assert writing.wait(10)  # the cancel ran, the final answer is still being written
+        view = pool.submit(c.get, f"/sessions/{sid}")
+        threading.Timer(0.5, release.set).start()
+        seen = view.result(15).json()
+        decided.result(15)
+    assert seen["pending_approval"] is None and seen["messages"][-1]["content"] == "Your order is cancelled."
 
 
 def test_rejection(db):

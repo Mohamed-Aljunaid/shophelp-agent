@@ -99,11 +99,12 @@ def create_app(provider: Provider | None = None, conn: sqlite3.Connection | None
 
     @app.get("/sessions/{session_id}")
     def session(session_id: str) -> dict:
-        state = graph.get_state(config(session_id))
-        if not state.values:
-            raise HTTPException(404, "Session not found")
-        return {"session_id": session_id, "user_id": state.values.get("user_id"),
-                "messages": public(state.values.get("messages", [])), "pending_approval": pending(session_id)}
+        with lock:  # wait for a running turn, or the chat would see the approval gone but no final reply
+            state = graph.get_state(config(session_id))
+            if not state.values:
+                raise HTTPException(404, "Session not found")
+            return {"session_id": session_id, "user_id": state.values.get("user_id"),
+                    "messages": public(state.values.get("messages", [])), "pending_approval": pending(session_id)}
 
     def require_staff(x_staff_token: str = Header(default="")) -> None:
         """Customers use the same API, so only staff holding the token may see or decide refunds."""

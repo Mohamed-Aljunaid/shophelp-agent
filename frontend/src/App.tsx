@@ -50,7 +50,10 @@ export default function App() {
     return () => clearInterval(timer)
   }, [approval, sessionId])
 
-  useEffect(() => endRef.current?.scrollIntoView({ behavior: 'smooth' }), [messages, busy])
+  // Braces matter: newer browsers return a Promise here, and React would call it as a cleanup function.
+  useEffect(() => {
+    endRef.current?.scrollIntoView({ behavior: 'smooth' })
+  }, [messages, busy])
 
   function newConversation() {
     sessionStorage.removeItem(SESSION_KEY)
