@@ -38,4 +38,4 @@ The full plan is in `PLAN.md`. Read it before doing anything.
 - [x] Phase 5 – Safety and improvements (5.1 auth step, 5.2 confirmation agent/confirm.py, 5.3 staff approval agent/approval.py, 5.4 guardrails agent/guardrails.py; 5.5 eval: pass^1 0.511 vs baseline 0.622, see eval/reports/phase5/analysis.md)
 - [x] Phase 6 – API and frontend (api/app.py; React chat frontend/ on :5280, tool-call side panel, staff view /#staff; full flow verified live in Edge 2026-12-20)
 - [x] Phase 7 – Tracing and monitoring (local event log agent/monitor.py + report; optional LangSmith; token usage per LLM call)
-- [ ] Phase 8 – Packaging (8.1 one-command `python -m api` serves API + built frontend; 8.2 README + docs/demo.md; pending: demo video, screenshots, score tables; Docker/hosting skipped: no container engine)
+- [x] Phase 8 – Packaging (8.1 one-command `python -m api` serves API + built frontend; 8.2 README, docs/demo.md, demo video docs/demo.mp4, screenshots in docs/screenshots/, score tables; Docker/hosting skipped: no container engine)

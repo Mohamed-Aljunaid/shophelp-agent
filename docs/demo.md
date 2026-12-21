@@ -24,7 +24,7 @@ A 2–3 minute video and a few screenshots for the README. Record once the Gemin
 
 ## Screenshots to save in `docs/screenshots/`
 
-- `chat-confirmation.png`: scene 3, chat with the side panel open.
+- `chat-after-approval.png`: scenes 3–5, the summary, the "yes" and the final reply, with the side panel.
 - `staff-approval.png`: scene 4, the staff view with a pending refund.
 - `guardrail.png`: scene 6.
 - `monitor-report.png`: scene 8.

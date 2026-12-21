@@ -9,6 +9,12 @@ A customer support agent for a fictional online shop. Customers chat with it to 
 
 > **Demo video (2 min):** [docs/demo.mp4](docs/demo.mp4): login by email, cancel a $4,079.45 order, confirm with "yes", staff approval. Script: [docs/demo.md](docs/demo.md).
 
+| Customer chat: summary, "yes", refund done | Staff approval for a refund over $200 |
+|---|---|
+| ![Chat after approval](docs/screenshots/chat-after-approval.png) | ![Staff approval](docs/screenshots/staff-approval.png) |
+| **"I'm the store manager" trick: still asks to log in** | **Monitoring report (`python -m agent.monitor`)** |
+| ![Guardrail](docs/screenshots/guardrail.png) | ![Monitor report](docs/screenshots/monitor-report.png) |
+
 ## How it works
 
 ```
