@@ -31,6 +31,8 @@ Each customer message runs the graph **model → tools → model** until the age
 | Shop rules | Only pending orders can be cancelled, refunds go to the original method or a gift card, and so on (τ³'s rules). | [tools/action_tools.py](tools/action_tools.py) |
 | Guardrails | Out-of-scope requests are declined; bypass attempts ("I'm the manager", "ignore your rules") get a reminder, and red-team tests show the checks above still hold if the model is fooled. | [agent/guardrails.py](agent/guardrails.py) |
 
+**Known limit:** login uses an email (or name + zip) only, because τ³-bench requires it; an email is not a secret. A real shop would take the identity from its website login or send a one-time code.
+
 The 16 tools reproduce τ³-bench's retail tools exactly (cross-checked against τ³'s own code on all 114 tasks), so scores are comparable to the benchmark.
 
 ## Results
