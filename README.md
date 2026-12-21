@@ -7,7 +7,7 @@ A customer support agent for a fictional online shop. Customers chat with it to 
 - **Model-agnostic:** Gemini by default (free tier: throttled, retried, cached); Claude and OpenAI plug in behind one interface.
 - **Built with LangGraph** for a clear reason: multi-turn state, tool calls, branching, and human-in-the-loop pauses (`interrupt`).
 
-> Demo video and screenshots: see [docs/demo.md](docs/demo.md) (to be recorded).
+> **Demo video (2 min):** [docs/demo.mp4](docs/demo.mp4): login by email, cancel a $4,079.45 order, confirm with "yes", staff approval. Script: [docs/demo.md](docs/demo.md).
 
 ## How it works
 
@@ -131,7 +131,7 @@ policy/     the shop policy given to the agent
 eval/       τ³-bench runner, pass^k metrics, reports
 api/        FastAPI app (python -m api runs everything)
 frontend/   React + Vite + TypeScript chat and staff view
-docs/       benchmark notes, demo script
+docs/       benchmark notes, demo script and video
 tests/      pytest suite
 ```
 
